@@ -18,6 +18,8 @@ Most cleanup goes wrong in one of two ways: something "unused" turns out to be l
 
 On the project it was built on, it removed about 8,100 dead lines and 3.5 GB of leftovers with zero change to the live site.
 
+Credit: this started from [@PrajwalTomar_'s cleanup prompt](https://x.com/PrajwalTomar_/status/2132195602087952720). I ran it on a live store, then hardened it into a test-guarded, one-cut-at-a-time process.
+
 Ask for it in plain words: "clean up this project", "find dead code", "what can I delete from this repo?"
 
 ## Install
