@@ -7,6 +7,7 @@ Skills for [Claude](https://claude.ai) and Claude Code. Each folder is one skill
 | Skill | What it does |
 | --- | --- |
 | [codebase-cleanup](codebase-cleanup/SKILL.md) | Audits a project for dead code, duplicates and leftover files without changing anything, then removes what you approve one cut at a time, with a test after every cut. |
+| [daily-tribune](daily-tribune/SKILL.md) | Gives you a personal daily newspaper: your AI assistant ranks your day onto a front page, prints it automatically morning and evening, and ends every edition with The Push, the page that names where you are the bottleneck. |
 
 ### codebase-cleanup
 
@@ -21,6 +22,19 @@ On the project it was built on, it removed about 8,100 dead lines and 3.5 GB of 
 Credit: this started from [@PrajwalTomar_'s cleanup prompt](https://x.com/PrajwalTomar_/status/2132195602087952720). I ran it on a live store, then hardened it into a test-guarded, one-cut-at-a-time process.
 
 Ask for it in plain words: "clean up this project", "find dead code", "what can I delete from this repo?"
+
+### daily-tribune
+
+A to-do list flattens everything to the same importance. A front page forces a ranking. This skill turns your calendar, email, tasks, and projects into a newspaper that prints itself twice a day:
+
+1. **One setup interview.** Paper name, delivery times, sources, what must never print (the desk-safe list), printer, page budget.
+2. **A front page with an editor's judgment.** The day is ranked (hard time today, then people and money waiting, then deadlines, then longest-stuck) and the top item becomes THE BIG STORY, written as narrative, not bullets. Decisions print with their options beside them so you can rule in pen.
+3. **Rules that keep it honest.** Freshness checks before anything reprints, finished items purged, every figure traced to a source read that day, and print no matter what, even on a thin day.
+4. **The Push.** The last page names the 3-5 places where you are the stopping point, one hard question each. Least comfortable page in the paper; probably the most useful.
+
+Distilled from the Moravec Tribune, a personal newspaper published daily since November 2026. Includes a printable front-page template, a sample content file, and a paste-ready starter prompt for assistants that do not take skill files.
+
+Ask for it in plain words: "build me a daily newspaper", "print my day as a paper", "set up my morning edition."
 
 ## Install
 
