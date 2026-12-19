@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  Daily Tribune — front page starter template.
+  Fill from a content file shaped like example-content.json, render to PDF
+  (headless Chrome / wkhtmltopdf / WeasyPrint all work), print at US Letter.
+  Placeholders use {{double_braces}}.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{paper_name}} — {{date}}</title>
+<style>
+  @page { size: Letter; margin: 0.55in 0.6in; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, "Times New Roman", serif; color: #111; margin: 0; }
+  .masthead { text-align: center; border-bottom: 3px double #111; padding-bottom: 6px; }
+  .masthead h1 { font-family: "Old English Text MT", "UnifrakturMaguntia", "Playfair Display", Georgia, serif;
+                 font-size: 44px; margin: 2px 0 0 0; letter-spacing: 0.5px; }
+  .masthead .tagline { font-variant: small-caps; letter-spacing: 3px; font-size: 11px; }
+  .dateline { display: flex; justify-content: space-between; font-size: 11px;
+              border-bottom: 1px solid #111; padding: 3px 0; font-variant: small-caps; }
+  .ears { display: flex; justify-content: space-between; margin-top: 8px; }
+  .ear { border: 1.5px solid #111; padding: 6px 10px; width: 150px; font-size: 12px; }
+  .ear h4 { margin: 0 0 4px 0; font-size: 11px; letter-spacing: 1px; border-bottom: 1px solid #111; }
+  .ear table { width: 100%; border-collapse: collapse; }
+  .ear td:last-child { text-align: right; font-weight: bold; }
+  .columns { display: flex; gap: 22px; margin-top: 10px; }
+  .col-left { width: 34%; border-right: 1px solid #999; padding-right: 16px; }
+  .col-main { width: 66%; }
+  h2.section { font-size: 15px; border-bottom: 2px solid #111; padding-bottom: 2px; margin: 14px 0 6px 0; }
+  h2.section:first-child { margin-top: 0; }
+  .today-item, .agenda-item { font-size: 12.5px; margin: 4px 0; line-height: 1.35; }
+  .today-item b { font-variant: small-caps; }
+  .decision { font-size: 12.5px; margin: 6px 0; line-height: 1.35; }
+  .decision .options { font-weight: bold; font-variant: small-caps; font-size: 11.5px; }
+  .headline { font-size: 34px; line-height: 1.05; margin: 2px 0 6px 0; font-weight: bold; }
+  .deck { font-style: italic; font-size: 14.5px; line-height: 1.3; margin: 0 0 4px 0; }
+  .byline { font-size: 10.5px; font-variant: small-caps; border-bottom: 1px solid #999; padding-bottom: 4px; }
+  .story { columns: 2; column-gap: 20px; font-size: 12.5px; line-height: 1.45; text-align: justify; }
+  .story p { margin: 0 0 8px 0; }
+  .story p:first-child::first-letter { font-size: 26px; font-weight: bold; }
+  .inside { border: 1.5px solid #111; padding: 6px 10px; font-size: 12px; margin-top: 12px; }
+  .inside h4 { margin: 0 0 4px 0; font-size: 11px; letter-spacing: 1px; }
+  .inside table { width: 100%; border-collapse: collapse; }
+  .inside td:last-child { text-align: right; font-weight: bold; }
+  .markets { border-top: 3px double #111; margin-top: 14px; padding-top: 5px;
+             font-size: 11.5px; display: flex; justify-content: space-between; font-variant: small-caps; }
+  .footer { text-align: center; font-size: 10px; font-variant: small-caps; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <div class="tagline">{{edition}}</div>
+    <h1>{{paper_name}}</h1>
+  </div>
+  <div class="dateline">
+    <span>{{volume}} · {{issue}}</span>
+    <span>{{date}}</span>
+    <span>☀ {{weather}}</span>
+  </div>
+
+  <div class="ears">
+    <div class="ear">
+      <h4>THE BOTTLENECK</h4>
+      <table>
+        <tr><td>Waiting on you</td><td>{{bottleneck.waiting_on_you}}</td></tr>
+        <tr><td>Decisions</td><td>{{bottleneck.decisions}}</td></tr>
+        <tr><td>Blockers</td><td>{{bottleneck.blockers}}</td></tr>
+      </table>
+    </div>
+    <div class="ear">
+      <h4>EMAIL</h4>
+      <table>
+        <tr><td>Archived</td><td>{{email.archived}}</td></tr>
+        <tr><td>Answered</td><td>{{email.answered}}</td></tr>
+        <tr><td>Open</td><td>{{email.open}}</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="columns">
+    <div class="col-left">
+      <h2 class="section">What's News</h2>
+      <!-- repeat per today item -->
+      <p class="today-item"><b>{{today.time}}</b> {{today.text}}</p>
+
+      <h2 class="section">Your Agenda</h2>
+      <!-- repeat per agenda item -->
+      <p class="agenda-item">⚠ {{user_agenda.item}}</p>
+
+      <h2 class="section">Decisions</h2>
+      <!-- repeat per decision -->
+      <p class="decision"><b>{{decision.n}}.</b> {{decision.text}}<br>
+      <span class="options">{{decision.options}}</span></p>
+
+      <h2 class="section">Money</h2>
+      <p class="today-item">{{money.line}}</p>
+    </div>
+
+    <div class="col-main">
+      <div style="font-variant: small-caps; font-size: 11px;">{{edition}} · {{day_of_week}}</div>
+      <div class="headline">{{big_story.headline}}</div>
+      <p class="deck">{{big_story.deck}}</p>
+      <div class="byline">{{big_story.byline}}</div>
+      <div class="story">
+        <!-- one <p> per body paragraph -->
+        <p>{{big_story.body.paragraph}}</p>
+      </div>
+
+      <h2 class="section">Needs a Look</h2>
+      <!-- repeat per item -->
+      <p class="today-item"><b>{{needs_a_look.title}}:</b> {{needs_a_look.text}}</p>
+
+      <h2 class="section">The Agent's Agenda</h2>
+      <!-- repeat per item -->
+      <p class="today-item">{{agent_agenda.item}}</p>
+
+      <div class="inside">
+        <h4>INSIDE TODAY</h4>
+        <table>
+          <!-- repeat per section: name + page -->
+          <tr><td>{{inside.name}}</td><td>{{inside.page}}</td></tr>
+        </table>
+        <p style="margin: 6px 0 0 0;"><b>TODAY'S QUESTION:</b> {{todays_question}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="markets">
+    <span><b>MARKETS · PRIOR CLOSE</b></span>
+    <!-- repeat per ticker -->
+    <span>{{markets.label}} {{markets.value}} {{markets.change}}</span>
+  </div>
+  <div class="footer">THE {{paper_name}} · {{date}} · A1</div>
+
+</body>
+</html>
